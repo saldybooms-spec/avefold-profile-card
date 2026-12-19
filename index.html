@@ -1,0 +1,221 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>Alex Morgan — Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f5f7;
+      --card: #ffffff;
+      --text: #20242d;
+      --muted: #707786;
+      --line: #e8eaf0;
+      --accent: #6658d3;
+      --accent-hover: #5547c2;
+      --chip: #f1efff;
+      --shadow: 0 24px 70px rgba(28, 34, 51, .09);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #14161c;
+      --card: #1e212a;
+      --text: #f3f4f8;
+      --muted: #a5abba;
+      --line: #343844;
+      --accent: #a69bff;
+      --accent-hover: #b9b1ff;
+      --chip: #302d48;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .profile-card {
+      width: min(100%, 440px);
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .topbar { display: flex; justify-content: flex-end; }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+    .theme-toggle:hover { background: var(--page); }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .intro { padding: 14px 4px 24px; text-align: center; }
+    .avatar {
+      width: 88px;
+      height: 88px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(140deg, #d9d4ff, #f2cde8);
+      color: #40377c;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -.04em;
+    }
+    h1 { margin: 0; font-size: clamp(26px, 6vw, 32px); letter-spacing: -.045em; }
+    .role { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+    .divider { height: 1px; background: var(--line); }
+    .section { padding: 22px 4px 0; }
+    h2 { margin: 0 0 14px; font-size: 12px; text-transform: uppercase; letter-spacing: .11em; color: var(--muted); }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .contact { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .email { min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+    .copy-button {
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background-color .15s ease, transform .15s ease;
+    }
+    :root[data-theme="dark"] .copy-button { color: #201d37; }
+    .copy-button:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .copy-button:active { transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 380px) {
+      .profile-card { padding: 22px 18px; border-radius: 20px; }
+      .contact { align-items: flex-start; flex-direction: column; }
+      .copy-button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <div class="topbar">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+    <section class="intro" aria-label="Profile">
+      <div class="avatar" aria-hidden="true">AM</div>
+      <h1 id="profile-name">Alex Morgan</h1>
+      <p class="role">Product Designer</p>
+    </section>
+    <div class="divider"></div>
+    <section class="section" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Technical skills</h2>
+      <div class="skills">
+        <span class="skill">JavaScript</span>
+        <span class="skill">React</span>
+        <span class="skill">Figma</span>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get in touch</h2>
+      <div class="contact">
+        <span class="email" id="email-address">alex.morgan@example.com</span>
+        <button class="copy-button" id="copy-button" type="button">Copy Email</button>
+      </div>
+      <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+    </section>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeLabel = document.getElementById('theme-label');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('profile-card-theme'); } catch (_) {}
+    const initialTheme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const isDark = theme === 'dark';
+      themeButton.setAttribute('aria-pressed', String(isDark));
+      themeButton.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeIcon.textContent = isDark ? '☀' : '☾';
+      themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+      themeColor.setAttribute('content', isDark ? '#14161c' : '#f4f5f7');
+    }
+    setTheme(initialTheme);
+
+    themeButton.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
+      try { localStorage.setItem('profile-card-theme', nextTheme); } catch (_) {}
+    });
+
+    const copyButton = document.getElementById('copy-button');
+    const copyStatus = document.getElementById('copy-status');
+    let statusTimer;
+    async function copyEmail() {
+      const email = document.getElementById('email-address').textContent.trim();
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const helper = document.createElement('textarea');
+          helper.value = email;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          const copied = document.execCommand('copy');
+          helper.remove();
+          if (!copied) throw new Error('Clipboard copy failed');
+        }
+        copyButton.textContent = 'Copied!';
+        copyStatus.textContent = 'Email copied to clipboard.';
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => {
+          copyButton.textContent = 'Copy Email';
+          copyStatus.textContent = '';
+        }, 1800);
+      } catch (_) {
+        copyButton.textContent = 'Copy failed';
+        copyStatus.textContent = 'Could not copy the email. Please copy it manually.';
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => { copyButton.textContent = 'Copy Email'; }, 2200);
+      }
+    }
+    copyButton.addEventListener('click', copyEmail);
+  </script>
+</body>
+</html>
